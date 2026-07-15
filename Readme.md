@@ -36,5 +36,5 @@ Zero Phish is completely self-building. You do not need to manually compile the 
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/prakash1061/Zero Phish.git](https://github.com/prakash1061/Zero Phish.git)
-   cd Zero Phish
+   git clone https://github.com/prakash1061/Zero-Phish.git
+   cd Zero-Phish
