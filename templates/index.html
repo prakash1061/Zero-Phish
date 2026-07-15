@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <link rel="icon" href="{{url_for('static', filename='favicon.ico')}}">
+    <title>Phishing Domain Shield</title>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h1>Domain Shield</h1>
+        <p>Real-time phishing detection engine</p>
+    </div>
+    
+    <form action="/" method="POST">
+        <div class="input-group">
+            <input type="text" name="url" placeholder="Paste website URL (e.g. example.com)" required>
+            <button type="submit">Analyze Domain</button>
+        </div>
+    </form>
+
+    {% if verdict %}
+        <div class="result-box {{ 'safe' if 'SAFE' in verdict else 'danger' }}">
+            {% if 'SAFE' in verdict %}
+                <strong>{{ url }}</strong> is verified as safe.
+            {% else %}
+                <strong>DANGER:</strong> {{ url }} matches known malicious signatures!
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
